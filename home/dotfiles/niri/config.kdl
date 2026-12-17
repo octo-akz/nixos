@@ -1,0 +1,217 @@
+
+// Niri configuration — NixOS 26.11 workstation
+// Noctalia is managed by its NixOS systemd user service.
+
+prefer-no-csd
+
+hotkey-overlay {
+    hide-not-bound
+    skip-at-startup
+}
+
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        repeat-delay 200
+        repeat-rate 35
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+layout {
+    gaps 5
+    center-focused-column "never"
+
+    focus-ring {
+        width 0
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+    }
+
+    border {
+        on
+        width 1
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+    }
+
+    shadow {
+        on
+        softness 20
+        spread 20
+        offset x=0 y=5
+        color "#000000"
+    }
+}
+
+binds {
+    // Applications and shell
+    Mod+Return hotkey-overlay-title="Open Terminal: Kitty" {
+        spawn "kitty"
+    }
+
+    Mod+Space hotkey-overlay-title="Noctalia Launcher" {
+        spawn-sh "noctalia msg panel-toggle launcher"
+    }
+
+    Mod+Shift+E { quit; }
+    Mod+A { toggle-overview; }
+
+    Mod+L hotkey-overlay-title="Lock Screen" allow-when-locked=true {
+        spawn-sh "noctalia msg session lock"
+    }
+
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+M { spawn "mousepad"; }
+    Mod+F { spawn "firefox"; }
+    Mod+S { spawn "spotify"; }
+
+    Mod+U hotkey-overlay-title="Music" {
+        spawn "kitty" "-e" "rmpc"
+    }
+
+    Mod+I { spawn "librewolf"; }
+
+    Mod+B hotkey-overlay-title="BTOP" {
+        spawn "kitty" "-e" "btop"
+    }
+
+    Mod+Y hotkey-overlay-title="YAZI" {
+        spawn "kitty" "-e" "yazi"
+    }
+
+    Mod+N hotkey-overlay-title="Neovim" {
+        spawn "kitty" "-e" "nvim"
+    }
+
+    Mod+T hotkey-overlay-title="TTyper" {
+        spawn "kitty" "-e" "ttyper"
+    }
+
+    Mod+G hotkey-overlay-title="GTypist" {
+        spawn "kitty" "-e" "gtypist"
+    }
+
+    Mod+R hotkey-overlay-title="RSS" {
+        spawn "kitty" "-e" "newsboat"
+    }
+
+    Mod+Z { spawn "obsidian"; }
+
+    // LibreWolf BrowseYT profile
+     Mod+E {
+         spawn "librewolf" "--profile" "/home/akz/.librewolf/lo0c1ud3.BrowseYT" "--no-remote"
+     }
+
+    // Window management
+    Mod+Q { close-window; }
+    Mod+D { fullscreen-window; }
+    Mod+W { switch-preset-column-width; }
+    Mod+Shift+F { maximize-column; }
+
+    // Screenshots
+    Print { screenshot; }
+    Ctrl+Print { screenshot-window; }
+    Alt+Print { screenshot-screen; }
+
+    // Move columns to workspaces
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    // Workspace navigation
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Down { focus-workspace-down; }
+    Mod+Up { focus-workspace-up; }
+
+    // Move columns between workspaces
+    Mod+Shift+Up hotkey-overlay-title="Move Column to Workspace Up" {
+        move-column-to-workspace-up
+    }
+
+    Mod+Shift+Down hotkey-overlay-title="Move Column to Workspace Down" {
+        move-column-to-workspace-down
+    }
+
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+
+    // Workspace scrolling
+    Mod+WheelScrollDown cooldown-ms=150 {
+        focus-workspace-down
+    }
+
+    Mod+WheelScrollUp cooldown-ms=150 {
+        focus-workspace-up
+    }
+
+    // Consume or expel windows between columns
+    Mod+Ctrl+Left hotkey-overlay-title="Consume or Expel Window Left" {
+        consume-or-expel-window-left
+    }
+
+    Mod+Ctrl+Right hotkey-overlay-title="Consume or Expel Window Right" {
+        consume-or-expel-window-right
+    }
+
+    // Move individual windows vertically
+    Mod+Alt+Up { move-window-up; }
+    Mod+Alt+Down { move-window-down; }
+
+    Mod+Ctrl+Up hotkey-overlay-title="Focus Window Up" {
+        focus-window-up
+    }
+
+    Mod+Ctrl+Down hotkey-overlay-title="Focus Window Down" {
+        focus-window-down
+    }
+
+	// Audio controls
+	XF86AudioRaiseVolume allow-when-locked=true {
+	    spawn "wpctl" "set-volume" "-l" "1.5" "@DEFAULT_AUDIO_SINK@" "5%+"
+	}
+	
+	XF86AudioLowerVolume allow-when-locked=true {
+	    spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"
+	}
+	
+	XF86AudioMute allow-when-locked=true {
+	    spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"
+	}
+	
+	XF86AudioMicMute allow-when-locked=true {
+	    spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
+	}
+
+
+    // Media controls
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+}
+
+// Window appearance
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
+}
+
+// Animation speed
+animations {
+    slowdown 2.0
+}
+
+// Screenshot location
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

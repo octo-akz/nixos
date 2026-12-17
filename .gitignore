@@ -1,0 +1,8 @@
+result
+result-*
+*.qcow2
+*.swp
+# secrets never go in this repository: see docs/SECURITY.md
+*.key
+*.pem
+*.age

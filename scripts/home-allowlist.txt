@@ -1,0 +1,34 @@
+# ALLOWLIST for restoring your home directory after the reinstall.
+# One path per line, relative to $HOME. Anything NOT listed is left behind, which
+# is how GNOME/KDE leftovers (dconf, baloo, akonadi, kdeglobals, gvfs metadata,
+# ~/.cache ...) never reach the new system. Delete lines you don't need.
+
+Documents
+Projects
+Pictures
+Music
+Videos
+Downloads
+
+# keys and credentials (check what you actually have)
+.ssh
+.gnupg
+.password-store
+
+# browsers (bookmarks, logins, your LibreWolf "BrowseYT" profile)
+.mozilla
+.librewolf
+
+# app data you want to keep
+.config/nvim
+.local/share/nvim
+.config/kitty
+.config/newsboat
+.local/share/newsboat
+.config/obsidian
+.config/borg
+.config/keepassxc
+
+# security-monitor project (NOT reproducible from the repo: back these up first)
+src/nixos-26.11-workstation
+nixos-journal-cursor-lab

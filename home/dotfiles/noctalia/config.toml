@@ -1,0 +1,18 @@
+# Noctalia 5.6 declarative config (every key below was checked against the 5.6.0 schema).
+
+[storage]
+key_source = "secret-service"
+
+[shell]
+telemetry_enabled = false
+setup_wizard_enabled = true
+polkit_agent = true
+launch_apps_as_systemd_services = true
+
+[notification]
+enable_daemon = true
+show_app_name = true
+show_actions = true
+keep_dismissed_in_history = true
+group_by_app = true
+history_retention_hours = 0
